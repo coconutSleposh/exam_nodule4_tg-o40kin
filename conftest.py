@@ -6,6 +6,8 @@ from clients.api_manager import ApiManager
 from data.movie import MovieData
 from db_requester.db_client import get_db_session
 from db_requester.db_helpers import DBHelper
+from pages.login_page import CinescopeLoginPage
+from pages.movie_page import CinescopeMoviePage
 
 
 @pytest.fixture(scope="session")
@@ -52,3 +54,15 @@ def db_session() -> Session:
 @pytest.fixture(scope="function")
 def db_helper(db_session: Session) -> DBHelper:
     return DBHelper(db_session)
+
+
+@pytest.fixture
+def login_page(page):
+    login_page = CinescopeLoginPage(page)
+    login_page.open()
+    return login_page
+
+
+@pytest.fixture
+def movie_page(page):
+    return CinescopeMoviePage(page)
